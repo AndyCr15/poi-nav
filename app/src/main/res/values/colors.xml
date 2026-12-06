@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="next_poi_background">#FF000000</color>
+    <color name="next_poi_text">#FFFFFFFF</color>
+    <color name="next_poi_text_on_green">#FF000000</color>
+    <!-- Karoo climb-drawer greens (same palette as Route Graph / Climber). -->
+    <color name="climb_light_green">#FF58C597</color>
+    <color name="climb_dark_green">#FF079D78</color>
+</resources>

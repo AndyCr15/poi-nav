@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">POI Nav</string>
+    <string name="extension_name">POI Nav</string>
+    <string name="about_title">POI Nav</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_intro">Shows the next point of interest on your loaded route, and lets you navigate to a saved POI while riding.</string>
+    <string name="about_field_title">Next POI data field</string>
+    <string name="about_field_body">Add the Next POI field to a ride profile. While a route is loaded it shows the distance to the next POI ahead and that POI\'s name, using your Karoo distance units.\n\nIf there is no route, or no POI left ahead, the field shows a dash.</string>
+    <string name="about_tap_title">Tap the field</string>
+    <string name="about_tap_body">Tap Next POI to open your saved account POIs, sorted nearest to furthest. Tap a row to send that location to Karoo\'s pin screen so you can start navigation. Back returns to the ride.</string>
+    <string name="about_dashboard_title">Adding POIs in the Dashboard</string>
+    <string name="about_dashboard_body">On the Hammerhead Dashboard, open a route and use Pin to place a POI. Choose its type, add a name if you like, then Save.\n\nSave to Route for a pin that only appears with that route, or save it as global so it is always available on your account. Dashboard POI changes sync automatically to your Karoo.</string>
+    <string name="about_more_title">More from AndyCr15</string>
+    <string name="about_more_body">I also make Android apps and Karoo extensions. Search for AndyCr15 on the Google Play Store to find more of my work.</string>
+    <string name="about_beta_title">Beta feedback</string>
+    <string name="about_beta_body">POI Nav is in beta. If something goes wrong, reproduce the issue, then tap Save diagnostics below.\n\nConnect the Karoo to a computer with USB and copy this file:\nAndroid/data/com.andycr15.poinav/files/poi-nav-diagnostics.txt\n\nEmail that file to andycr15@gmail.com with a short explanation of what happened and what you expected.</string>
+    <string name="about_save_diagnostics">Save diagnostics</string>
+    <string name="about_diagnostics_saved">Saved poi-nav-diagnostics.txt</string>
+    <string name="about_diagnostics_save_failed">Could not save diagnostics</string>
+    <string name="next_poi">Next POI</string>
+    <string name="next_poi_description">Distance and name of the next POI on the loaded route</string>
+    <string name="saved_pois_title">Saved POIs</string>
+    <string name="saved_pois_empty">No saved POIs</string>
+    <string name="saved_pois_empty_filter">No POIs in this category</string>
+    <string name="filter_food">Food and drink</string>
+    <string name="filter_bike">Bike and services</string>
+    <string name="filter_medical">Medical</string>
+    <string name="filter_stay">Stay</string>
+    <string name="filter_places">Places</string>
+    <string name="back">Back</string>
+</resources>

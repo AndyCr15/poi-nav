@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/next_poi_field"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/next_poi_background">
+
+    <LinearLayout
+        android:id="@+id/next_poi_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical|end"
+        android:orientation="vertical"
+        android:paddingHorizontal="2dp"
+        android:paddingVertical="2dp">
+
+        <TextView
+            android:id="@+id/next_poi_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="end"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/next_poi"
+            android:textColor="@color/next_poi_text" />
+
+        <TextView
+            android:id="@+id/next_poi_distance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/next_poi_text"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/next_poi_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:gravity="end"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:textColor="@color/next_poi_text" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/next_poi_tap"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:text="" />
+
+</FrameLayout>

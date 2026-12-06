@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ExtensionInfo
+    displayName="@string/extension_name"
+    icon="@drawable/ic_launcher_foreground"
+    id="poi-nav"
+    scansDevices="false">
+    <DataType
+        description="@string/next_poi_description"
+        displayName="@string/next_poi"
+        graphical="true"
+        icon="@drawable/ic_launcher_foreground"
+        typeId="next-poi" />
+</ExtensionInfo>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>POI Nav — Next cake distance on your Karoo</title>
+  <meta name="description" content="A Karoo extension that shows distance to your next route POI on the ride profile, and lets you navigate to saved POIs without getting your phone out." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="images/app-icon.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__media" aria-hidden="true">
+      <img src="images/hero-map.png" alt="" />
+    </div>
+    <div class="hero__veil"></div>
+    <div class="hero__content">
+      <div class="brand-row">
+        <img class="brand-icon" src="images/app-icon.png" width="88" height="88" alt="" />
+        <p class="brand">POI Nav</p>
+      </div>
+      <h1>Next cake distance, on your ride profile.</h1>
+      <p class="lede">
+        A Karoo extension for knowing how far it is to your next stop — and navigating to a saved POI without pulling out your phone.
+      </p>
+      <div class="cta">
+        <a class="btn btn--primary" href="https://github.com/AndyCr15/poi-nav/releases/tag/v0.9.7">Download APK</a>
+        <a class="btn btn--ghost" href="https://github.com/AndyCr15/poi-nav">View on GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section why">
+      <h2>Why it exists</h2>
+      <p class="section-intro">
+        Yes, it was vibe-coded. Why not? Karoo didn’t give this cleanly on the ride screen, so I built a small extension for a real itch.
+      </p>
+      <ol class="reasons">
+        <li>
+          <strong>Distance to the next cake stop.</strong>
+          I often forget to pick the POI in the yellow drawer, and with gloves on I can’t reliably select it. I wanted that distance sitting on my ride profile as a normal data field.
+        </li>
+        <li>
+          <strong>Navigate without the phone dance.</strong>
+          I want to go to a saved POI without hunting it on Google Maps mid-ride and sharing it across to the Karoo.
+        </li>
+      </ol>
+    </section>
+
+    <section class="section does">
+      <h2>What it does</h2>
+      <ul class="feature-list">
+        <li><span>Next POI field</span> Distance and name of the next POI ahead on your loaded route, in your Karoo units. If nothing’s left ahead, it shows distance to destination instead.</li>
+        <li><span>Proximity colouring</span> The field turns green as you get close — around 5&nbsp;km, then 2&nbsp;km.</li>
+        <li><span>Tap the field</span> Opens your saved account POIs, nearest first.</li>
+        <li><span>Category filters</span> Food &amp; drink, Bike &amp; services, Medical, Stay, Places.</li>
+        <li><span>Tap a POI</span> Sends it to Karoo’s pin screen so you can start navigation, then get back to the ride.</li>
+        <li><span>Your POIs</span> Works with Dashboard / global POIs that sync to the Karoo.</li>
+      </ul>
+    </section>
+
+    <section class="section screens">
+      <h2>On the Karoo</h2>
+      <p class="section-intro">Four moments from the beta build.</p>
+      <figure class="shot">
+        <img src="images/yellow-drawer.png" alt="Karoo yellow navigation drawer showing The Bakery Stop as a route POI" width="480" height="800" />
+        <figcaption>Where you’d usually go to see the next cake — the yellow drawer.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/ride-field.png" alt="Ride profile showing the Next POI data field with distance 35.92 and The Bakery Stop" width="480" height="800" />
+        <figcaption>Next POI on the ride profile — distance and name as a normal field.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/saved-pois.png" alt="Saved POIs list with category filter icons and nearest bakeries" width="480" height="800" />
+        <figcaption>Tap the field for your own POIs, with category filters.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/navigate-to.png" alt="Karoo pin screen for Proto Artisan Bakery with Nav To option" width="480" height="800" />
+        <figcaption>Selecting one opens Karoo’s pin screen — same idea as sharing from Google Maps.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section install" id="install">
+      <h2>Install</h2>
+      <p class="section-intro">
+        Sideload via the Hammerhead Companion app (Karoo&nbsp;3). Needs KOS&nbsp;1.634.2440 or later (karoo-ext&nbsp;1.1.9).
+      </p>
+      <ol class="steps">
+        <li>Open the <a href="https://github.com/AndyCr15/poi-nav/releases/tag/v0.9.7">v0.9.7 release</a> on your phone.</li>
+        <li>Long-press the <code>poi-nav-0.9.7.apk</code> download link → Share → <strong>Hammerhead Companion</strong>.</li>
+        <li>With the Karoo on Wi‑Fi, tap <strong>Install</strong> when prompted on the head unit.</li>
+        <li>Add the <strong>Next POI</strong> field to a ride profile.</li>
+      </ol>
+      <p class="links">
+        <a href="https://github.com/AndyCr15/poi-nav/releases/tag/v0.9.7">Release &amp; APK</a>
+        ·
+        <a href="https://github.com/AndyCr15/poi-nav">Source on GitHub</a>
+      </p>
+    </section>
+
+    <section class="section feedback">
+      <h2>Feedback</h2>
+      <p class="section-intro">Public beta. If something breaks:</p>
+      <ol class="steps">
+        <li>Reproduce it on the Karoo.</li>
+        <li>Open the POI Nav app → <strong>Save diagnostics</strong>.</li>
+        <li>USB the Karoo and copy <code>Android/data/com.andycr15.poinav/files/poi-nav-diagnostics.txt</code>.</li>
+        <li>Email that file to <a href="mailto:andycr15@gmail.com">andycr15@gmail.com</a> with a short note on what happened vs what you expected.</li>
+      </ol>
+      <p class="links">
+        Issues on <a href="https://github.com/AndyCr15/poi-nav">GitHub</a> are fine too.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span class="brand">POI Nav</span> · by <a href="https://github.com/AndyCr15">AndyCr15</a> · beta</p>
+  </footer>
+</body>
+</html>

@@ -207,18 +207,31 @@ fun RideSnapshot.savedPoiRows(): List<SavedPoiRow> {
 }
 
 fun RideSnapshot.nextPoiField(): NextPoiFieldContent {
-    val next = nextPoiOnRoute() ?: return NextPoiFieldContent(
-        distanceText = NEXT_POI_UNAVAILABLE,
-        nameText = "",
-    )
-    val formatted = formatKarooDistance(
-        next.distanceMeters,
-        preferredUnits?.distance ?: UnitSystem.METRIC,
-    )
+    val unitSystem = preferredUnits?.distance ?: UnitSystem.METRIC
+    val next = nextPoiOnRoute()
+    if (next != null) {
+        val formatted = formatKarooDistance(next.distanceMeters, unitSystem)
+        return NextPoiFieldContent(
+            distanceText = formatted.value,
+            nameText = next.poi.name.orEmpty(),
+            proximity = nextPoiProximity(next.distanceMeters),
+        )
+    }
+
+    // No POI ahead: fall back to distance-to-destination while a route is loaded.
+    // Dash only when there is no route (or remaining distance is unknown).
+    val remainingMeters = distanceToDestinationMeters
+    if (route == null || remainingMeters == null) {
+        return NextPoiFieldContent(
+            distanceText = NEXT_POI_UNAVAILABLE,
+            nameText = "",
+        )
+    }
+    val formatted = formatKarooDistance(remainingMeters, unitSystem)
     return NextPoiFieldContent(
         distanceText = formatted.value,
-        nameText = next.poi.name.orEmpty(),
-        proximity = nextPoiProximity(next.distanceMeters),
+        nameText = "",
+        proximity = nextPoiProximity(remainingMeters),
     )
 }
 

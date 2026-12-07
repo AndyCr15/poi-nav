@@ -5,7 +5,7 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_intro">Shows the next point of interest on your loaded route, and lets you navigate to a saved POI while riding.</string>
     <string name="about_field_title">Next POI data field</string>
-    <string name="about_field_body">Add the Next POI field to a ride profile. While a route is loaded it shows the distance to the next POI ahead and that POI\'s name, using your Karoo distance units.\n\nIf there is no route, or no POI left ahead, the field shows a dash.</string>
+    <string name="about_field_body">Add the Next POI field to a ride profile. While a route is loaded it shows the distance to the next POI ahead and that POI\'s name, using your Karoo distance units.\n\nIf there is no POI left ahead, it shows the distance to the destination instead. The field only shows a dash when no route is loaded.</string>
     <string name="about_tap_title">Tap the field</string>
     <string name="about_tap_body">Tap Next POI to open your saved account POIs, sorted nearest to furthest. Tap a row to send that location to Karoo\'s pin screen so you can start navigation. Back returns to the ride.</string>
     <string name="about_dashboard_title">Adding POIs in the Dashboard</string>

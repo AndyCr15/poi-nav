@@ -18,10 +18,28 @@ class NextPoiFieldTest {
     }
 
     @Test
-    fun noPoiAheadShowsADash() {
+    fun noPoiAheadShowsDistanceToDestination() {
         val field = routeSnapshot(
             distanceToDestinationMeters = 1_000.0,
             pois = listOf(poi("Cafe", 2_000.0)),
+        ).nextPoiField()
+
+        assertEquals("1.00", field.distanceText)
+        assertEquals("", field.nameText)
+        assertEquals(NextPoiProximity.WITHIN_2_KM, field.proximity)
+    }
+
+    @Test
+    fun routeWithoutDestinationDistanceShowsADash() {
+        val field = RideSnapshot(
+            route = LoadedRoute(
+                name = "Loop",
+                distanceMeters = 10_000.0,
+                reversed = false,
+                pois = emptyList(),
+            ),
+            distanceToDestinationMeters = null,
+            preferredUnits = metricUnits(),
         ).nextPoiField()
 
         assertEquals(NEXT_POI_UNAVAILABLE, field.distanceText)

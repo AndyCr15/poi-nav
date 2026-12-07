@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!--
+      Adaptive safe zone is roughly the center 72×72.
+      Large POI pin in the upper-left third; road winds up to its tip.
+    -->
+
+    <!-- Road: starts lower-right, S-curves toward the pin tip around (40, 52). -->
+    <path
+        android:fillColor="#F4F7F6"
+        android:pathData="M62,94
+            C72,82 58,76 52,68
+            C46,60 58,54 50,48
+            L40,52
+            C48,58 36,64 42,72
+            C48,80 62,84 54,94
+            Z" />
+
+    <!-- Center line ticks along the road. -->
+    <path
+        android:fillColor="#0D3B45"
+        android:pathData="M58,86h4v5h-4z" />
+    <path
+        android:fillColor="#0D3B45"
+        android:pathData="M50,74h4v5h-4z" />
+    <path
+        android:fillColor="#0D3B45"
+        android:pathData="M48,62h4v4h-4z" />
+
+    <!-- Large POI pin in the upper-left third (tip points down onto the road). -->
+    <path
+        android:fillColor="#58C597"
+        android:pathData="M40,56
+            C40,56 24,38 24,28
+            C24,19.2 31.2,12 40,12
+            C48.8,12 56,19.2 56,28
+            C56,38 40,56 40,56
+            Z" />
+
+    <!-- Pin window. -->
+    <path
+        android:fillColor="#0D3B45"
+        android:pathData="M40,28
+            m-7,0
+            a7,7 0 1,1 14,0
+            a7,7 0 1,1 -14,0" />
+</vector>

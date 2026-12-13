@@ -6,15 +6,44 @@ import org.junit.Test
 
 class NextPoiFieldTest {
     @Test
-    fun noRouteShowsADash() {
+    fun noRouteAndNoDestinationDistanceShowsADash() {
+        val field = RideSnapshot(
+            preferredUnits = metricUnits(),
+        ).nextPoiField()
+
+        assertEquals(NEXT_POI_UNAVAILABLE, field.distanceText)
+        assertEquals("Next POI in", field.headerText)
+    }
+
+    @Test
+    fun destinationDistanceWithoutSavedRouteShowsRemaining() {
         val field = RideSnapshot(
             distanceToDestinationMeters = 5_000.0,
             preferredUnits = metricUnits(),
         ).nextPoiField()
 
-        assertEquals(NEXT_POI_UNAVAILABLE, field.distanceText)
-        assertEquals("", field.nameText)
-        assertEquals(NextPoiProximity.NORMAL, field.proximity)
+        assertEquals("5.00", field.distanceText)
+        assertEquals("Next POI in", field.headerText)
+        assertEquals(NextPoiProximity.WITHIN_5_KM, field.proximity)
+    }
+
+    @Test
+    fun pinNavigationShowsDestinationNameWithRemaining() {
+        val field = RideSnapshot(
+            route = LoadedRoute(
+                name = "Ridge Cafe",
+                distanceMeters = 12_000.0,
+                reversed = false,
+                pois = listOf(poi("Ridge Cafe", 12_000.0)),
+                pinNavigation = true,
+            ),
+            distanceToDestinationMeters = 2_500.0,
+            preferredUnits = metricUnits(),
+        ).nextPoiField()
+
+        assertEquals("2.50", field.distanceText)
+        assertEquals("Ridge Cafe in", field.headerText)
+        assertEquals(NextPoiProximity.WITHIN_5_KM, field.proximity)
     }
 
     @Test
@@ -25,7 +54,7 @@ class NextPoiFieldTest {
         ).nextPoiField()
 
         assertEquals("1.00", field.distanceText)
-        assertEquals("", field.nameText)
+        assertEquals("Next POI in", field.headerText)
         assertEquals(NextPoiProximity.WITHIN_2_KM, field.proximity)
     }
 
@@ -43,7 +72,7 @@ class NextPoiFieldTest {
         ).nextPoiField()
 
         assertEquals(NEXT_POI_UNAVAILABLE, field.distanceText)
-        assertEquals("", field.nameText)
+        assertEquals("Next POI in", field.headerText)
     }
 
     @Test
@@ -66,7 +95,7 @@ class NextPoiFieldTest {
         ).nextPoiField()
 
         assertTrue(field.distanceText.startsWith("31"))
-        assertEquals("Cafe", field.nameText)
+        assertEquals("Cafe in", field.headerText)
         assertEquals(NextPoiProximity.NORMAL, field.proximity)
     }
 
@@ -79,7 +108,7 @@ class NextPoiFieldTest {
         ).nextPoiField()
 
         assertEquals("4.37", field.distanceText)
-        assertEquals("Cafe", field.nameText)
+        assertEquals("Cafe in", field.headerText)
         assertEquals(NextPoiProximity.WITHIN_5_KM, field.proximity)
     }
 
@@ -111,7 +140,7 @@ class NextPoiFieldTest {
         ).nextPoiField()
 
         assertEquals("4.37", field.distanceText)
-        assertEquals("Store", field.nameText)
+        assertEquals("Store in", field.headerText)
         assertEquals(NextPoiProximity.NORMAL, field.proximity)
     }
 

@@ -157,11 +157,18 @@ enum class NextPoiProximity {
 
 data class NextPoiFieldContent(
     val distanceText: String,
-    val nameText: String,
+    /** Small top line, e.g. "Spokes in" or "Next POI in". */
+    val headerText: String,
     val proximity: NextPoiProximity = NextPoiProximity.NORMAL,
 )
 
 const val NEXT_POI_UNAVAILABLE = "—"
+
+/** Prefers "{name} in/at"; falls back to [fallbackHeader] when name is blank. */
+fun poiTileHeader(name: String?, preposition: String, fallbackHeader: String): String {
+    val label = name?.takeIf { it.isNotBlank() } ?: return fallbackHeader
+    return "$label $preposition"
+}
 
 private const val METERS_PER_KILOMETER = 1_000.0
 private const val METERS_PER_MILE = 1_609.344
@@ -206,33 +213,37 @@ fun RideSnapshot.savedPoiRows(): List<SavedPoiRow> {
     }
 }
 
-fun RideSnapshot.nextPoiField(): NextPoiFieldContent {
+fun RideSnapshot.nextPoiField(fallbackHeaderIn: String = "Next POI in"): NextPoiFieldContent {
     val unitSystem = preferredUnits?.distance ?: UnitSystem.METRIC
     val next = nextPoiOnRoute()
     if (next != null) {
         val formatted = formatKarooDistance(next.distanceMeters, unitSystem)
         return NextPoiFieldContent(
             distanceText = formatted.value,
-            nameText = next.poi.name.orEmpty(),
+            headerText = poiTileHeader(next.poi.name, "in", fallbackHeaderIn),
             proximity = nextPoiProximity(next.distanceMeters),
         )
     }
 
-    // No POI ahead: fall back to distance-to-destination while a route is loaded.
-    // Dash only when there is no route (or remaining distance is unknown).
-    val remainingMeters = distanceToDestinationMeters
-    if (route == null || remainingMeters == null) {
-        return NextPoiFieldContent(
-            distanceText = NEXT_POI_UNAVAILABLE,
-            nameText = "",
-        )
-    }
+    // No POI ahead: fall back to distance-to-destination (saved route or pin navigation).
+    val remainingMeters = distanceToDestinationMeters ?: return NextPoiFieldContent(
+        distanceText = NEXT_POI_UNAVAILABLE,
+        headerText = fallbackHeaderIn,
+    )
     val formatted = formatKarooDistance(remainingMeters, unitSystem)
     return NextPoiFieldContent(
         distanceText = formatted.value,
-        nameText = "",
+        headerText = poiTileHeader(destinationFallbackName(), "in", fallbackHeaderIn),
         proximity = nextPoiProximity(remainingMeters),
     )
+}
+
+/** Name shown with distance-to-destination when the destination is a single POI / pin nav. */
+internal fun RideSnapshot.destinationFallbackName(): String {
+    val loadedRoute = route ?: return ""
+    if (!loadedRoute.pinNavigation) return ""
+    return loadedRoute.pois.singleOrNull()?.name?.takeIf { it.isNotBlank() }
+        ?: loadedRoute.name.takeIf { it.isNotBlank() }.orEmpty()
 }
 
 fun nextPoiProximity(distanceMeters: Double): NextPoiProximity {

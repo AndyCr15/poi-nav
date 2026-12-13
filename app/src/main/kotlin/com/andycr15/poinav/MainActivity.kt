@@ -23,7 +23,7 @@ class MainActivity : ComponentActivity() {
 
     private fun saveDiagnostics() {
         try {
-            val report = buildDiagnosticReport()
+            val report = buildDiagnosticReport(context = applicationContext)
             val directory = getExternalFilesDir(null) ?: filesDir
             val file = File(directory, DIAGNOSTICS_FILE_NAME)
             file.writeText(report)

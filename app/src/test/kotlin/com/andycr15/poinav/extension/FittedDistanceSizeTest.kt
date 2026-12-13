@@ -14,6 +14,6 @@ class FittedDistanceSizeTest {
 
         assertTrue(medium < short)
         assertTrue(long < medium)
-        assertEquals(12f, fittedDistanceSizeSp(10f, "35.99"), 0.001f)
+        assertEquals(14f, fittedDistanceSizeSp(10f, "35.99"), 0.001f)
     }
 }

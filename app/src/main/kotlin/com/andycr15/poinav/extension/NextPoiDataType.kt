@@ -11,11 +11,11 @@ import android.view.View
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import com.andycr15.poinav.R
-import com.andycr15.poinav.screens.SavedPoisActivity
 import com.andycr15.poinav.ride.NextPoiFieldContent
 import com.andycr15.poinav.ride.NextPoiProximity
 import com.andycr15.poinav.ride.PoiNavRide
 import com.andycr15.poinav.ride.nextPoiField
+import com.andycr15.poinav.screens.SavedPoisActivity
 import io.hammerhead.karooext.extension.DataTypeImpl
 import io.hammerhead.karooext.internal.ViewEmitter
 import io.hammerhead.karooext.models.UpdateGraphicConfig
@@ -24,13 +24,18 @@ import io.hammerhead.karooext.models.ViewConfig
 class NextPoiDataType(extension: String) : DataTypeImpl(extension, TYPE_ID) {
     override fun startView(context: Context, config: ViewConfig, emitter: ViewEmitter) {
         emitter.onNext(UpdateGraphicConfig(showHeader = false))
-        var displayed: NextPoiFieldContent? = null
+        var displayed: DisplayedNextPoi? = null
         val removeListener = PoiNavRide.store.addListener { snapshot ->
-            val content = snapshot.nextPoiField()
-            if (content == displayed) return@addListener
-            displayed = content
+            val content = snapshot.nextPoiField(
+                fallbackHeaderIn = context.getString(R.string.field_header_in),
+            )
+            val next = DisplayedNextPoi(content, snapshot.rideRecordingActive)
+            if (next == displayed) return@addListener
+            displayed = next
             try {
-                emitter.updateView(nextPoiRemoteViews(context, config, content))
+                emitter.updateView(
+                    nextPoiRemoteViews(context, config, content, interceptTaps = snapshot.rideRecordingActive),
+                )
             } catch (_: Exception) {
                 // The ride screen drops the view when it is no longer attached.
             }
@@ -43,10 +48,16 @@ class NextPoiDataType(extension: String) : DataTypeImpl(extension, TYPE_ID) {
     }
 }
 
+private data class DisplayedNextPoi(
+    val content: NextPoiFieldContent,
+    val interceptTaps: Boolean,
+)
+
 internal fun nextPoiRemoteViews(
     context: Context,
     config: ViewConfig,
     content: NextPoiFieldContent,
+    interceptTaps: Boolean,
 ): RemoteViews {
     val views = RemoteViews(context.packageName, R.layout.next_poi_field)
     val horizontalGravity = when (config.alignment) {
@@ -55,41 +66,42 @@ internal fun nextPoiRemoteViews(
         ViewConfig.Alignment.RIGHT -> Gravity.END
     }
     views.setInt(R.id.next_poi_content, "setGravity", horizontalGravity or Gravity.CENTER_VERTICAL)
-    listOf(R.id.next_poi_label, R.id.next_poi_distance, R.id.next_poi_name).forEach { viewId ->
+    listOf(R.id.next_poi_label, R.id.next_poi_distance).forEach { viewId ->
         views.setInt(viewId, "setGravity", horizontalGravity)
     }
 
-    // Karoo's textSize is for a single large number. Shrink so multi-line cells
-    // still show the full distance instead of ellipsizing to "35....".
     val baseSize = config.textSize.toFloat().coerceAtLeast(12f)
-    val distanceSize = fittedDistanceSizeSp(baseSize, content.distanceText)
-    views.setTextViewTextSize(R.id.next_poi_label, TypedValue.COMPLEX_UNIT_SP, (baseSize * 0.28f).coerceAtLeast(9f))
+    val distanceSize = fittedPrimarySizeSp(baseSize, content.distanceText)
+    views.setTextViewTextSize(R.id.next_poi_label, TypedValue.COMPLEX_UNIT_SP, (baseSize * 0.34f).coerceAtLeast(10f))
     views.setTextViewTextSize(R.id.next_poi_distance, TypedValue.COMPLEX_UNIT_SP, distanceSize)
-    views.setTextViewTextSize(R.id.next_poi_name, TypedValue.COMPLEX_UNIT_SP, (baseSize * 0.32f).coerceAtLeast(10f))
 
     val backgroundColor = ContextCompat.getColor(context, content.proximity.backgroundColorRes())
     val textColor = ContextCompat.getColor(context, content.proximity.textColorRes())
     views.setInt(R.id.next_poi_field, "setBackgroundColor", backgroundColor)
     views.setTextColor(R.id.next_poi_label, textColor)
     views.setTextColor(R.id.next_poi_distance, textColor)
-    views.setTextColor(R.id.next_poi_name, textColor)
 
+    views.setTextViewText(R.id.next_poi_label, content.headerText)
     views.setTextViewText(R.id.next_poi_distance, content.distanceText)
-    views.setTextViewText(R.id.next_poi_name, content.nameText)
-    views.setViewVisibility(R.id.next_poi_name, if (content.nameText.isEmpty()) View.GONE else View.VISIBLE)
+    views.setViewVisibility(R.id.next_poi_name, View.GONE)
 
-    views.setOnClickPendingIntent(R.id.next_poi_tap, savedPoisPendingIntent(context))
+    views.applyFieldTapOverlay(R.id.next_poi_tap, interceptTaps, savedPoisPendingIntent(context))
     return views
 }
 
-internal fun fittedDistanceSizeSp(baseSizeSp: Float, distanceText: String): Float {
+internal fun fittedPrimarySizeSp(baseSizeSp: Float, primaryText: String): Float {
     val scale = when {
-        distanceText.length >= 6 -> 0.48f
-        distanceText.length >= 5 -> 0.58f
-        distanceText.length >= 4 -> 0.70f
-        else -> 0.80f
+        primaryText.length >= 6 -> 0.55f
+        primaryText.length >= 5 -> 0.65f
+        primaryText.length >= 4 -> 0.78f
+        else -> 0.90f
     }
-    return (baseSizeSp * scale).coerceAtLeast(12f)
+    return (baseSizeSp * scale).coerceAtLeast(14f)
+}
+
+/** @deprecated Use [fittedPrimarySizeSp]. */
+internal fun fittedDistanceSizeSp(baseSizeSp: Float, distanceText: String): Float {
+    return fittedPrimarySizeSp(baseSizeSp, distanceText)
 }
 
 private fun NextPoiProximity.backgroundColorRes(): Int {
@@ -110,7 +122,9 @@ private fun NextPoiProximity.textColorRes(): Int {
 
 private fun savedPoisPendingIntent(context: Context): PendingIntent {
     val intent = Intent(context, SavedPoisActivity::class.java).apply {
-        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        // Open the list as the only screen in our task so Back returns to Karoo ride
+        // fields, not MainActivity (About) left over from opening the app in settings.
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
     }
     val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {

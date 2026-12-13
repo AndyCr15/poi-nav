@@ -22,13 +22,19 @@ class SavedPoisActivity : ComponentActivity() {
             val snapshot = rememberRideSnapshot()
             SavedPoisList(
                 rows = snapshot.savedPoiRows(),
-                onBack = { finish() },
+                onBack = ::leaveRideOverlay,
                 onPoiSelected = { poi ->
                     val launched = PoiNavRide.client?.launchPin(poi) == true
-                    if (launched) finish()
+                    if (launched) leaveRideOverlay()
                 },
             )
         }
+    }
+
+    /** Dismiss the ride overlay and return to Karoo (data fields / map). */
+    private fun leaveRideOverlay() {
+        finish()
+        moveTaskToBack(true)
     }
 }
 

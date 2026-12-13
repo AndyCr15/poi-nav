@@ -27,6 +27,10 @@ class RideSnapshotStore {
             }
         }
     }
+
+    fun bumpEtaDisplay() {
+        update { snapshot -> snapshot.copy(etaDisplayRevision = snapshot.etaDisplayRevision + 1) }
+    }
 }
 
 object PoiNavRide {

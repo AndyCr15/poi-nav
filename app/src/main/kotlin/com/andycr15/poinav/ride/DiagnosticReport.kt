@@ -1,9 +1,13 @@
 package com.andycr15.poinav.ride
 
+import android.content.Context
 import android.os.Build
 import com.andycr15.poinav.BuildConfig
 
-fun buildDiagnosticReport(snapshot: RideSnapshot = PoiNavRide.store.snapshot()): String {
+fun buildDiagnosticReport(
+    snapshot: RideSnapshot = PoiNavRide.store.snapshot(),
+    context: Context? = null,
+): String {
     val route = snapshot.route
     return buildString {
         appendLine("POI Nav diagnostics")
@@ -38,6 +42,15 @@ fun buildDiagnosticReport(snapshot: RideSnapshot = PoiNavRide.store.snapshot()):
             "  nextPoi=${next?.poi?.name ?: next?.poi?.id} aheadM=${next?.distanceMeters}",
         )
         appendLine()
+        if (context != null) {
+            appendEtaProfileSection(
+                builder = this,
+                snapshot = snapshot,
+                learned = EtaLearnedProfileStore.load(context),
+                user = EtaUserSettingsStore.load(context),
+            )
+            appendLine()
+        }
         appendLine("recent log")
         val logLines = DiagnosticLog.snapshot()
         if (logLines.isEmpty()) {

@@ -7,7 +7,10 @@ import io.hammerhead.karooext.extension.DataTypeImpl
 import io.hammerhead.karooext.extension.KarooExtension
 
 class PoiNavExtension : KarooExtension("poi-nav", BuildConfig.VERSION_NAME) {
-    override val types: List<DataTypeImpl> = listOf(NextPoiDataType(extension))
+    override val types: List<DataTypeImpl> = listOf(
+        NextPoiDataType(extension),
+        NextPoiEtaDataType(extension),
+    )
 
     private var karooRide: KarooRideClient? = null
 

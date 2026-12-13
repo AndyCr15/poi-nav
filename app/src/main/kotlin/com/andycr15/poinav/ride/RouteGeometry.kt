@@ -71,6 +71,25 @@ internal class RouteGeometry private constructor(
     }
 }
 
+internal fun encodeDistanceElevationPolyline(
+    points: List<DistanceElevationPoint>,
+    precision: Int = 1,
+): String {
+    val factor = 10.0.pow(precision)
+    var lastDistance = 0
+    var lastElevation = 0
+    val encoded = StringBuilder()
+    for (point in points) {
+        val distance = (point.distanceMeters * factor).roundToInt()
+        val elevation = (point.elevationMeters * factor).roundToInt()
+        encoded.appendPolylineDelta(distance - lastDistance)
+        encoded.appendPolylineDelta(elevation - lastElevation)
+        lastDistance = distance
+        lastElevation = elevation
+    }
+    return encoded.toString()
+}
+
 internal fun encodePolyline(points: List<GeoPoint>, precision: Int = 5): String {
     val factor = 10.0.pow(precision)
     var lastLatitude = 0
@@ -85,6 +104,26 @@ internal fun encodePolyline(points: List<GeoPoint>, precision: Int = 5): String 
         lastLongitude = longitude
     }
     return encoded.toString()
+}
+
+internal data class DistanceElevationPoint(
+    val distanceMeters: Double,
+    val elevationMeters: Double,
+)
+
+/** Distance/elevation pairs from Karoo's route elevation polyline (precision 1). */
+internal fun decodeDistanceElevationPolyline(encoded: String, precision: Int = 1): List<DistanceElevationPoint> {
+    val factor = 10.0.pow(precision)
+    val reader = PolylineReader(encoded)
+    val points = ArrayList<DistanceElevationPoint>()
+    var distance = 0
+    var elevation = 0
+    while (reader.hasNext()) {
+        distance += reader.next()
+        elevation += reader.next()
+        points += DistanceElevationPoint(distance / factor, elevation / factor)
+    }
+    return points
 }
 
 private fun decodePolyline(encoded: String, precision: Int = 5): List<GeoPoint> {

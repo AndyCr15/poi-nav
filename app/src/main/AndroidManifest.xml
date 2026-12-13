@@ -25,6 +25,10 @@
             android:launchMode="singleTop"
             android:theme="@style/Theme.PoiNav.Ride" />
 
+        <receiver
+            android:name=".extension.NextPoiEtaToggleReceiver"
+            android:exported="false" />
+
         <service
             android:name=".extension.PoiNavExtension"
             android:exported="true"

@@ -8,6 +8,7 @@ import io.hammerhead.karooext.models.OnGlobalPOIs
 import io.hammerhead.karooext.models.OnLocationChanged
 import io.hammerhead.karooext.models.OnNavigationState
 import io.hammerhead.karooext.models.OnStreamState
+import io.hammerhead.karooext.models.RideState
 import io.hammerhead.karooext.models.StreamState
 import io.hammerhead.karooext.models.Symbol
 import io.hammerhead.karooext.models.UserProfile
@@ -16,9 +17,12 @@ class KarooRideClient(
     context: Context,
     private val store: RideSnapshotStore,
 ) {
-    private val karoo = KarooSystemService(context.applicationContext)
+    private val appContext = context.applicationContext
+    private val karoo = KarooSystemService(appContext)
+    private val etaSampler = EtaRideSampler(appContext)
     private val consumerIds = mutableListOf<String>()
     private var started = false
+    private var activelyRecording = false
 
     fun start() {
         if (started) return
@@ -34,14 +38,23 @@ class KarooRideClient(
         }
         consumerIds += karoo.addConsumer { event: OnNavigationState ->
             val loadedRoute = event.state.toLoadedRoute()
-            if (loadedRoute == null) {
-                DiagnosticLog.i("OnNavigationState ${event.state::class.simpleName}")
-            } else {
-                DiagnosticLog.i(
-                    "OnNavigationState NavigatingRoute name=${loadedRoute.name} " +
-                        "pois=${loadedRoute.pois.size} polyline=${loadedRoute.polyline.length} " +
-                        "rejoin=${loadedRoute.rejoinDistanceMeters} reversed=${loadedRoute.reversed}",
-                )
+            when (event.state) {
+                OnNavigationState.NavigationState.Idle -> {
+                    DiagnosticLog.i("OnNavigationState Idle")
+                }
+                is OnNavigationState.NavigationState.NavigatingToDestination -> {
+                    DiagnosticLog.i(
+                        "OnNavigationState NavigatingToDestination dest=${loadedRoute?.name} " +
+                            "pathM=${loadedRoute?.distanceMeters} polyline=${loadedRoute?.polyline?.length ?: 0}",
+                    )
+                }
+                is OnNavigationState.NavigationState.NavigatingRoute -> {
+                    DiagnosticLog.i(
+                        "OnNavigationState NavigatingRoute name=${loadedRoute?.name} " +
+                            "pois=${loadedRoute?.pois?.size} polyline=${loadedRoute?.polyline?.length} " +
+                            "rejoin=${loadedRoute?.rejoinDistanceMeters} reversed=${loadedRoute?.reversed}",
+                    )
+                }
             }
             store.update { snapshot ->
                 snapshot.copy(route = loadedRoute)
@@ -71,6 +84,43 @@ class KarooRideClient(
                     distanceToDestinationMeters = progress.distanceToDestinationMeters,
                     onRoute = progress.onRoute,
                 )
+            }
+        }
+        consumerIds += karoo.addConsumer<OnStreamState>(
+            OnStreamState.StartStreaming(DataType.Type.SMOOTHED_10S_AVERAGE_SPEED),
+        ) { event ->
+            val speed = event.state.toSpeedMetersPerSecond()
+            val pace = etaSampler.onSpeedSample(speed, activelyRecording)
+            store.update { snapshot ->
+                snapshot.copy(
+                    smoothedSpeedMetersPerSecond = speed,
+                    flatSpeed2MinMetersPerSecond = pace.flatSpeed2MinMetersPerSecond,
+                    flatSpeed10MinMetersPerSecond = pace.flatSpeed10MinMetersPerSecond,
+                )
+            }
+        }
+        consumerIds += karoo.addConsumer<OnStreamState>(
+            OnStreamState.StartStreaming(DataType.Type.VERTICAL_SPEED),
+        ) { event ->
+            val vam = event.state.toVerticalSpeedMetersPerHour()
+            etaSampler.onVerticalSpeedMetersPerHour(vam)
+            store.update { snapshot ->
+                snapshot.copy(verticalSpeedMetersPerHour = vam)
+            }
+        }
+        consumerIds += karoo.addConsumer<OnStreamState>(
+            OnStreamState.StartStreaming(DataType.Type.ELEVATION_GRADE),
+        ) { event ->
+            etaSampler.onGradePercent(event.state.toGradePercent())
+        }
+        consumerIds += karoo.addConsumer<RideState> { rideState ->
+            activelyRecording = rideState is RideState.Recording
+            etaSampler.onRideState(rideState)
+            val active = rideInterceptsFieldTaps(rideState)
+            val paused = rideState is RideState.Paused
+            DiagnosticLog.i("RideState ${rideState::class.simpleName} interceptTaps=$active paused=$paused")
+            store.update { snapshot ->
+                snapshot.copy(rideRecordingActive = active, ridePaused = paused)
             }
         }
         karoo.connect()
@@ -114,21 +164,6 @@ private fun Symbol.POI.toPoi(): Poi {
     )
 }
 
-private fun OnNavigationState.NavigationState.toLoadedRoute(): LoadedRoute? {
-    return when (this) {
-        OnNavigationState.NavigationState.Idle -> null
-        is OnNavigationState.NavigationState.NavigatingToDestination -> null
-        is OnNavigationState.NavigationState.NavigatingRoute -> LoadedRoute(
-            name = name,
-            distanceMeters = routeDistance,
-            reversed = reversed,
-            pois = pois.map { it.toPoi() },
-            polyline = routePolyline,
-            rejoinDistanceMeters = rejoinDistance,
-        )
-    }
-}
-
 private fun UserProfile.PreferredUnit.toPreferredUnits(): PreferredUnits {
     return PreferredUnits(
         distance = distance.toUnitSystem(),
@@ -158,4 +193,23 @@ private fun StreamState.toProgress(): NavigationProgress {
         distanceToDestinationMeters = values[DataType.Field.DISTANCE_TO_DESTINATION],
         onRoute = onRoute,
     )
+}
+
+private fun StreamState.toSpeedMetersPerSecond(): Double? {
+    val streaming = this as? StreamState.Streaming ?: return null
+    return normalizeFlatSpeed(
+        streaming.dataPoint.values[DataType.Field.SMOOTHED_10S_AVERAGE_SPEED]
+            ?: streaming.dataPoint.values[DataType.Field.SPEED],
+    )
+}
+
+private fun StreamState.toVerticalSpeedMetersPerHour(): Double? {
+    val streaming = this as? StreamState.Streaming ?: return null
+    val vam = streaming.dataPoint.values[DataType.Field.VERTICAL_SPEED] ?: return null
+    return if (vam.isFinite() && vam >= MIN_USABLE_VAM_METERS_PER_HOUR) vam else null
+}
+
+private fun StreamState.toGradePercent(): Double? {
+    val streaming = this as? StreamState.Streaming ?: return null
+    return streaming.dataPoint.values[DataType.Field.ELEVATION_GRADE]?.takeIf { it.isFinite() }
 }

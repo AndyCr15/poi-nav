@@ -28,5 +28,6 @@ class DiagnosticReportTest {
         assertTrue(report.contains("routeName=Loop"))
         assertTrue(report.contains("dtdM=4000"))
         assertTrue(report.contains("recent log"))
+        assertTrue(!report.contains("eta profile"))
     }
 }

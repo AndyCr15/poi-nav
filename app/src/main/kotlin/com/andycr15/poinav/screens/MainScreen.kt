@@ -19,7 +19,13 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -31,15 +37,27 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.andycr15.poinav.BuildConfig
 import com.andycr15.poinav.R
+import com.andycr15.poinav.ride.PoiNavRide
 import com.andycr15.poinav.theme.AppTheme
 
 private val AboutIconBackground = Color(0xFF0D3B45)
 
 @Composable
 fun MainScreen(
-    versionName: String = BuildConfig.VERSION_NAME,
     onSaveDiagnostics: (() -> Unit)? = null,
+    // Preview-only; runtime must read BuildConfig in the composable body so version bumps
+    // are not stuck behind Kotlin default-parameter constants after incremental builds.
+    previewVersionName: String? = null,
 ) {
+    val versionName = previewVersionName ?: BuildConfig.VERSION_NAME
+    val context = LocalContext.current
+    var snapshot by remember { mutableStateOf(PoiNavRide.store.snapshot()) }
+    DisposableEffect(Unit) {
+        val removeListener = PoiNavRide.store.addListener { updated ->
+            snapshot = updated
+        }
+        onDispose(removeListener)
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -91,6 +109,14 @@ fun MainScreen(
         AboutSection(
             title = stringResource(R.string.about_field_title),
             body = stringResource(R.string.about_field_body),
+        )
+        AboutSection(
+            title = stringResource(R.string.about_eta_title),
+            body = stringResource(R.string.about_eta_body),
+        )
+        EtaSettingsSection(
+            context = context,
+            distanceUnit = snapshot.preferredUnits?.distance,
         )
         AboutSection(
             title = stringResource(R.string.about_tap_title),
@@ -156,6 +182,6 @@ private fun AboutSection(title: String, body: String) {
 @Composable
 fun DefaultPreview() {
     AppTheme {
-        MainScreen(versionName = "0.9.7")
+        MainScreen(previewVersionName = "0.9.7")
     }
 }

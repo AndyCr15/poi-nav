@@ -10,4 +10,10 @@
         graphical="true"
         icon="@drawable/ic_launcher_foreground"
         typeId="next-poi" />
+    <DataType
+        description="@string/next_poi_eta_description"
+        displayName="@string/next_poi_eta"
+        graphical="true"
+        icon="@drawable/ic_launcher_foreground"
+        typeId="next-poi-eta" />
 </ExtensionInfo>

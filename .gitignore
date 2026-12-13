@@ -9,3 +9,14 @@
 .cxx
 local.properties
 /app/release
+
+# Cursor project rules (local)
+.cursor/
+
+# Ride dumps, FIT parsing, and npm deps — not the Karoo app
+ride-data/
+node_modules/
+
+# Extra Karoo screenshots at the repo root (site copies live in website/images/)
+/poi-nav-*.png
+/website/images/app-icon.jpg

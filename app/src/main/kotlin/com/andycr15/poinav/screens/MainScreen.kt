@@ -119,10 +119,6 @@ fun MainScreen(
             distanceUnit = snapshot.preferredUnits?.distance,
         )
         AboutSection(
-            title = stringResource(R.string.about_tap_title),
-            body = stringResource(R.string.about_tap_body),
-        )
-        AboutSection(
             title = stringResource(R.string.about_dashboard_title),
             body = stringResource(R.string.about_dashboard_body),
         )

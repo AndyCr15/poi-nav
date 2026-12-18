@@ -82,24 +82,12 @@ fun EtaSettingsSection(
                 R.string.eta_learned_summary,
                 learned.ridesContributed,
                 learnedFlatDisplay,
-                learned.flatSampleCount,
                 learnedClimbSummary(learned.moderateClimbVamMetersPerHour, metric).ifEmpty { "—" },
             ),
             color = Color(0xFFBBBBBB),
             fontSize = 14.sp,
             lineHeight = 20.sp,
             modifier = Modifier.padding(top = 8.dp),
-        )
-        Text(
-            text = if (hasLearnedFlat) {
-                stringResource(R.string.eta_learned_flat_hint, learnedFlatDisplay)
-            } else {
-                stringResource(R.string.eta_learned_flat_none)
-            },
-            color = Color(0xFF58C597),
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            modifier = Modifier.padding(top = 6.dp),
         )
         if (hasLearnedFlat) {
             TextButton(

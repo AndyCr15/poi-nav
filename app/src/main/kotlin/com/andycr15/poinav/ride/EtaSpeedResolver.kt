@@ -1,9 +1,9 @@
 package com.andycr15.poinav.ride
 
 /** Blend weights when both flat windows are warm. */
-const val ETA_FLAT_BLEND_2_MIN = 0.35
+const val ETA_FLAT_BLEND_2_MIN = 0.25
 const val ETA_FLAT_BLEND_10_MIN = 0.35
-const val ETA_FLAT_BLEND_PROFILE = 0.30
+const val ETA_FLAT_BLEND_PROFILE = 0.40
 
 /** When both learned and user flat exist, weight of the user setting inside the profile mix. */
 const val ETA_FLAT_PROFILE_USER_SHARE = 0.25
@@ -74,8 +74,8 @@ private fun resolveFlatSpeed(
             ETA_FLAT_BLEND_2_MIN * twoMin +
                 ETA_FLAT_BLEND_10_MIN * tenMin +
                 ETA_FLAT_BLEND_PROFILE * profile.value
-        twoMin != null -> 0.55 * twoMin + 0.45 * profile.value
-        tenMin != null -> 0.55 * tenMin + 0.45 * profile.value
+        twoMin != null -> 0.25 * twoMin + 0.75 * profile.value
+        tenMin != null -> 0.35 * tenMin + 0.65 * profile.value
         else -> null
     }
 

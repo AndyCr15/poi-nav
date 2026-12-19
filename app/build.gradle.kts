@@ -21,8 +21,8 @@ android {
         applicationId = "com.andycr15.poinav"
         minSdk = 23
         targetSdk = 34
-        versionCode = 102
-        versionName = "0.9.12"
+        versionCode = 103
+        versionName = "0.9.13"
     }
 
     signingConfigs {

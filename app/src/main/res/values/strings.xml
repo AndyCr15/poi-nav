@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">POI Nav</string>
     <string name="extension_name">POI Nav</string>
+    <string name="tab_guide">Guide</string>
+    <string name="tab_pacing">Pacing</string>
+    <string name="tab_about">About</string>
     <string name="about_title">POI Nav</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_intro">Shows distance and ETA to the next point of interest on your route, and lets you navigate to saved POIs.</string>

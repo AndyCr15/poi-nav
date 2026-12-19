@@ -1,0 +1,179 @@
+POI Nav diagnostics
+version=0.9.12 (102)
+android=12 sdk=32
+device=Hammerhead k24
+clientConnected=true
+
+snapshot
+  savedPois=42
+  savedTypes=coffee,food,generic,home,viewpoint
+  route=null
+  dtdM=null
+  onRoute=null
+  position=51.65444,-0.18641
+  units=METRIC
+  nextPoi=null aheadM=null
+
+eta profile
+  userFlatMps=6.666666507720947
+  userClimbVamMph=700.0
+  userClimbAt5pct=14.0 km/h equiv
+  learnedFlatMps=6.433833599090576 flatSamples=5859
+  learnedModClimbVamMph=762.5450439453125 modSamples=2629
+  learnedSteepClimbVamMph=1140.40185546875 steepSamples=350
+  learnedClimbAt5pct=15.3 km/h @ ~5%
+  learnedRides=2 updatedAt=1797686797625
+  liveSpeed10sMps=null
+  flat2minMps=null
+  flat10minMps=null
+  liveVamMph=null
+  resolvedFlatMps=6.4920 source=LEARNED
+  resolvedModClimbVamMph=762.5450 source=LEARNED
+  resolvedSteepClimbVamMph=1140.4019 source=LEARNED
+
+recent log
+  09:01:17.953 I KarooRideClient start
+  09:01:18.348 I KarooSystemService connect requested
+  09:01:19.823 I OnNavigationState Idle
+  09:01:19.893 I RideState Idle interceptTaps=false paused=false
+  09:01:19.926 I Distance stream NotAvailable
+  09:01:19.947 I UserProfile distanceUnit=METRIC
+  09:01:20.076 I OnGlobalPOIs count=42
+  09:01:20.219 I OnGlobalPOIs count=42
+  09:04:08.614 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=null reversed=false
+  09:04:08.791 I Distance stream Idle
+  09:04:11.535 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=536.3226687582817 reversed=false
+  09:04:12.621 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=536.3226687582817 reversed=false
+  09:09:19.315 I RideState Recording interceptTaps=true paused=false
+  09:09:56.877 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=536.3226687582817 reversed=false
+  09:10:07.781 I RideState Paused interceptTaps=true paused=true
+  09:10:18.810 I RideState Recording interceptTaps=true paused=false
+  09:12:08.795 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=null reversed=false
+  09:16:35.787 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=null reversed=false
+  09:17:11.769 I RideState Paused interceptTaps=true paused=true
+  09:18:02.781 I RideState Recording interceptTaps=true paused=false
+  09:26:04.793 I RideState Paused interceptTaps=true paused=true
+  09:26:11.822 I RideState Recording interceptTaps=true paused=false
+  09:28:30.197 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=1405.7211469548552 reversed=false
+  09:28:30.840 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=1405.7211469548552 reversed=false
+  09:30:05.779 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=null reversed=false
+  09:30:22.829 I RideState Paused interceptTaps=true paused=true
+  09:30:31.789 I RideState Recording interceptTaps=true paused=false
+  09:30:37.282 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=2718.5876040233347 reversed=false
+  09:30:37.819 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=2718.5876040233347 reversed=false
+  09:32:38.782 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=null reversed=false
+  09:32:43.832 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=null reversed=false
+  09:38:49.804 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=null reversed=false
+  09:41:47.225 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=574.5745528634686 reversed=false
+  09:41:47.872 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=574.5745528634686 reversed=false
+  09:42:00.182 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=1046.3647314910377 reversed=false
+  09:42:00.880 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=1046.3647314910377 reversed=false
+  09:42:10.049 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=2595.0437120750703 reversed=false
+  09:42:10.812 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=2595.0437120750703 reversed=false
+  09:42:33.807 I RideState Paused interceptTaps=true paused=true
+  09:43:53.815 I RideState Recording interceptTaps=true paused=false
+  09:43:55.796 I RideState Paused interceptTaps=true paused=true
+  09:45:14.886 I RideState Recording interceptTaps=true paused=false
+  09:45:41.866 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=2595.0437120750703 reversed=false
+  09:49:23.028 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=1592.0682191588544 reversed=false
+  09:49:23.880 I OnNavigationState NavigatingRoute name=Crumbs Saturday pois=0 polyline=5736 rejoin=1592.0682191588544 reversed=false
+  09:49:24.287 I OnNavigationState Idle
+  09:49:24.358 I Distance stream NotAvailable
+  09:49:50.637 I LaunchPinDrop id=008f499c-6a1a-4dbf-9b9b-8cabb96e301f type=coffee ok=true
+  09:49:54.691 I OnNavigationState NavigatingToDestination dest=Pin pathM=0.0 polyline=0
+  09:49:55.053 I OnNavigationState NavigatingToDestination dest=Pin pathM=20406.301950054338 polyline=2197
+  09:49:55.094 I OnNavigationState NavigatingToDestination dest=Pin pathM=20406.301950054338 polyline=2197
+  09:49:55.862 I OnNavigationState NavigatingToDestination dest=Pin pathM=20406.301950054338 polyline=2197
+  09:51:24.510 I OnNavigationState Idle
+  09:51:24.581 I Distance stream NotAvailable
+  09:52:22.897 I RideState Paused interceptTaps=true paused=true
+  09:52:58.568 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=null reversed=false
+  09:53:00.215 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=3817.1492357295583 reversed=false
+  09:53:00.878 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=3817.1492357295583 reversed=false
+  09:53:45.810 I RideState Recording interceptTaps=true paused=false
+  09:57:35.828 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=3817.1492357295583 reversed=false
+  10:01:23.823 I RideState Paused interceptTaps=true paused=true
+  10:01:38.773 I RideState Recording interceptTaps=true paused=false
+  10:03:03.751 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=3817.1492357295583 reversed=false
+  10:04:30.789 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=null reversed=false
+  10:04:31.809 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=null reversed=false
+  10:11:40.767 I RideState Paused interceptTaps=true paused=true
+  10:11:50.824 I RideState Recording interceptTaps=true paused=false
+  10:12:33.078 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=139.39593719054616 reversed=false
+  10:12:33.849 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=139.39593719054616 reversed=false
+  10:12:48.041 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=5267.427184158755 reversed=false
+  10:12:48.830 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=5267.427184158755 reversed=false
+  10:13:17.824 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=5267.427184158755 reversed=false
+  10:16:37.777 I RideState Paused interceptTaps=true paused=true
+  10:17:27.787 I RideState Recording interceptTaps=true paused=false
+  10:25:17.803 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=null reversed=false
+  10:25:18.793 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=null reversed=false
+  10:28:31.744 I RideState Paused interceptTaps=true paused=true
+  10:28:39.812 I RideState Recording interceptTaps=true paused=false
+  10:30:21.804 I RideState Paused interceptTaps=true paused=true
+  10:30:23.822 I RideState Recording interceptTaps=true paused=false
+  10:31:27.814 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=null reversed=false
+  10:48:53.874 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=492.51185763715745 reversed=false
+  10:48:54.825 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=492.51185763715745 reversed=false
+  10:50:13.772 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=null reversed=false
+  10:50:14.827 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=null reversed=false
+  10:58:12.802 I OnNavigationState NavigatingRoute name=Crumbs Dane End pois=0 polyline=2518 rejoin=null reversed=false
+  11:09:10.569 I RideState Paused interceptTaps=true paused=true
+  11:53:39.025 I OnNavigationState Idle
+  11:53:39.116 I Distance stream NotAvailable
+  11:53:44.694 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=0.0 polyline=0
+  11:53:45.279 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=28652.323810506325 polyline=2839
+  11:53:45.301 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=28652.323810506325 polyline=2839
+  11:53:45.874 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=28652.323810506325 polyline=2839
+  11:54:58.780 I RideState Recording interceptTaps=true paused=false
+  11:55:01.757 I RideState Paused interceptTaps=true paused=true
+  11:55:09.813 I RideState Recording interceptTaps=true paused=false
+  11:55:38.799 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=28652.323810506325 polyline=2839
+  11:55:39.268 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=30248.099027737953 polyline=3012
+  11:55:39.291 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=30248.099027737953 polyline=3012
+  11:55:39.826 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=30248.099027737953 polyline=3012
+  12:10:49.778 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=30248.099027737953 polyline=3012
+  12:10:50.105 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=24793.77073023998 polyline=2719
+  12:10:50.132 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=24793.77073023998 polyline=2719
+  12:10:50.783 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=24793.77073023998 polyline=2719
+  12:17:00.774 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=24793.77073023998 polyline=2719
+  12:17:01.052 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=22319.869357267416 polyline=2404
+  12:17:01.069 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=22319.869357267416 polyline=2404
+  12:17:01.815 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=22319.869357267416 polyline=2404
+  12:17:18.846 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=22319.869357267416 polyline=2404
+  12:17:19.160 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=22745.231706639977 polyline=2419
+  12:17:19.184 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=22745.231706639977 polyline=2419
+  12:17:19.868 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=22745.231706639977 polyline=2419
+  12:22:31.796 I RideState Paused interceptTaps=true paused=true
+  12:22:34.772 I RideState Recording interceptTaps=true paused=false
+  12:22:39.837 I RideState Paused interceptTaps=true paused=true
+  12:23:12.784 I RideState Recording interceptTaps=true paused=false
+  12:25:24.804 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=22745.231706639977 polyline=2419
+  12:31:31.841 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=22745.231706639977 polyline=2419
+  12:31:32.052 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=18440.334947854753 polyline=2067
+  12:31:32.066 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=18440.334947854753 polyline=2067
+  12:31:32.949 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=18440.334947854753 polyline=2067
+  12:32:16.858 I RideState Paused interceptTaps=true paused=true
+  12:32:55.001 I RideState Recording interceptTaps=true paused=false
+  12:39:41.780 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=18440.334947854753 polyline=2067
+  12:40:40.780 I RideState Paused interceptTaps=true paused=true
+  12:41:37.827 I RideState Recording interceptTaps=true paused=false
+  12:50:17.845 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=18440.334947854753 polyline=2067
+  13:00:41.753 I RideState Paused interceptTaps=true paused=true
+  13:00:47.769 I RideState Recording interceptTaps=true paused=false
+  13:08:21.719 I RideState Paused interceptTaps=true paused=true
+  13:08:58.771 I RideState Recording interceptTaps=true paused=false
+  13:11:13.727 I RideState Paused interceptTaps=true paused=true
+  13:11:42.824 I RideState Recording interceptTaps=true paused=false
+  13:25:10.727 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=18440.334947854753 polyline=2067
+  13:25:10.781 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=476.92306823135937 polyline=67
+  13:25:10.791 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=476.92306823135937 polyline=67
+  13:26:06.608 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=0.0 polyline=0
+  13:26:06.629 I Distance stream NotAvailable
+  13:26:06.659 I OnNavigationState NavigatingToDestination dest=Ride Start pathM=0.0 polyline=0
+  13:26:30.819 I RideState Paused interceptTaps=true paused=true
+  13:26:34.923 I RideState Paused interceptTaps=true paused=true
+  13:26:37.627 I ETA profile updated rides=2 flat=6.43 m/s n=5859 modClimb=763 m/h n=2629 steepClimb=1140 m/h n=350
+  13:26:37.631 I RideState Idle interceptTaps=false paused=false
+  13:26:37.942 I OnNavigationState Idle
+  13:26:43.013 I Distance stream NotAvailable

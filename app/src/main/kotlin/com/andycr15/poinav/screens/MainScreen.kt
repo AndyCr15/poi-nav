@@ -17,10 +17,15 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
+import androidx.compose.material3.TabRowDefaults
+import androidx.compose.material3.TabRowDefaults.tabIndicatorOffset
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -41,6 +46,7 @@ import com.andycr15.poinav.ride.PoiNavRide
 import com.andycr15.poinav.theme.AppTheme
 
 private val AboutIconBackground = Color(0xFF0D3B45)
+private val PrimaryGreen = Color(0xFF58C597)
 
 @Composable
 fun MainScreen(
@@ -51,6 +57,7 @@ fun MainScreen(
 ) {
     val versionName = previewVersionName ?: BuildConfig.VERSION_NAME
     val context = LocalContext.current
+    var selectedTab by remember { mutableIntStateOf(0) }
     var snapshot by remember { mutableStateOf(PoiNavRide.store.snapshot()) }
     DisposableEffect(Unit) {
         val removeListener = PoiNavRide.store.addListener { updated ->
@@ -58,24 +65,24 @@ fun MainScreen(
         }
         onDispose(removeListener)
     }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black)
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp, vertical = 20.dp),
+            .background(Color.Black),
     ) {
+        // Header
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(
                 modifier = Modifier
-                    .size(56.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(10.dp))
                     .background(AboutIconBackground),
                 contentAlignment = Alignment.Center,
             ) {
@@ -89,22 +96,77 @@ fun MainScreen(
                 Text(
                     text = stringResource(R.string.about_title),
                     color = Color.White,
-                    fontSize = 28.sp,
+                    fontSize = 22.sp,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
                     text = stringResource(R.string.about_version, versionName),
                     color = Color(0xFFBBBBBB),
-                    fontSize = 14.sp,
-                    modifier = Modifier.padding(top = 4.dp),
+                    fontSize = 12.sp,
                 )
             }
         }
+
+        // Tabs
+        val tabs = listOf(
+            stringResource(R.string.tab_guide),
+            stringResource(R.string.tab_pacing),
+            stringResource(R.string.tab_about),
+        )
+        TabRow(
+            selectedTabIndex = selectedTab,
+            containerColor = Color.Black,
+            contentColor = PrimaryGreen,
+            indicator = { tabPositions ->
+                if (selectedTab < tabPositions.size) {
+                    TabRowDefaults.SecondaryIndicator(
+                        Modifier.tabIndicatorOffset(tabPositions[selectedTab]),
+                        color = PrimaryGreen,
+                    )
+                }
+            },
+        ) {
+            tabs.forEachIndexed { index, title ->
+                Tab(
+                    selected = selectedTab == index,
+                    onClick = { selectedTab = index },
+                    text = {
+                        Text(
+                            text = title,
+                            color = if (selectedTab == index) PrimaryGreen else Color(0xFFAAAAAA),
+                            fontSize = 15.sp,
+                            fontWeight = if (selectedTab == index) FontWeight.Bold else FontWeight.Normal,
+                        )
+                    },
+                )
+            }
+        }
+
+        // Tab Content
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        ) {
+            when (selectedTab) {
+                0 -> GuideTab()
+                1 -> PacingTab(context = context, distanceUnit = snapshot.preferredUnits?.distance)
+                2 -> AboutTab(onSaveDiagnostics = onSaveDiagnostics)
+            }
+        }
+    }
+}
+
+@Composable
+private fun GuideTab() {
+    Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             text = stringResource(R.string.about_intro),
             color = Color.White,
-            fontSize = 16.sp,
-            lineHeight = 22.sp,
+            fontSize = 15.sp,
+            lineHeight = 20.sp,
+            modifier = Modifier.padding(bottom = 12.dp),
         )
         AboutSection(
             title = stringResource(R.string.about_field_title),
@@ -114,15 +176,26 @@ fun MainScreen(
             title = stringResource(R.string.about_eta_title),
             body = stringResource(R.string.about_eta_body),
         )
-        EtaSettingsSection(
-            context = context,
-            distanceUnit = snapshot.preferredUnits?.distance,
-        )
         AboutSection(
             title = stringResource(R.string.about_dashboard_title),
             body = stringResource(R.string.about_dashboard_body),
         )
-        Spacer(modifier = Modifier.height(28.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun PacingTab(context: android.content.Context, distanceUnit: com.andycr15.poinav.ride.UnitSystem?) {
+    EtaSettingsSection(
+        context = context,
+        distanceUnit = distanceUnit,
+    )
+    Spacer(modifier = Modifier.height(16.dp))
+}
+
+@Composable
+private fun AboutTab(onSaveDiagnostics: (() -> Unit)?) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         AboutSection(
             title = stringResource(R.string.about_more_title),
             body = stringResource(R.string.about_more_body),
@@ -136,19 +209,20 @@ fun MainScreen(
                 onClick = onSaveDiagnostics,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 12.dp),
+                    .padding(top = 16.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF58C597),
+                    containerColor = PrimaryGreen,
                     contentColor = Color.Black,
                 ),
             ) {
                 Text(
                     text = stringResource(R.string.about_save_diagnostics),
-                    fontSize = 16.sp,
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold,
                 )
             }
         }
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }
 
@@ -157,17 +231,17 @@ private fun AboutSection(title: String, body: String) {
     Text(
         text = title,
         color = Color.White,
-        fontSize = 18.sp,
+        fontSize = 16.sp,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(top = 20.dp, bottom = 6.dp),
+            .padding(top = 12.dp, bottom = 4.dp),
     )
     Text(
         text = body,
         color = Color(0xFFDDDDDD),
-        fontSize = 15.sp,
-        lineHeight = 21.sp,
+        fontSize = 14.sp,
+        lineHeight = 19.sp,
     )
 }
 
@@ -178,6 +252,6 @@ private fun AboutSection(title: String, body: String) {
 @Composable
 fun DefaultPreview() {
     AppTheme {
-        MainScreen(previewVersionName = "0.9.7")
+        MainScreen(previewVersionName = "0.9.13")
     }
 }

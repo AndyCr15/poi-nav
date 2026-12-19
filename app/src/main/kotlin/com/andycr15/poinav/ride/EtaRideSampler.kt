@@ -18,8 +18,8 @@ class EtaRideSampler(context: Context) {
     private var latestGradePercent: Double? = null
     private var latestVamMetersPerHour: Double? = null
     private var previousRideState: RideState? = null
-    private val flat2Min = FlatSpeedWindow(ETA_FLAT_WINDOW_2_MIN_MS)
-    private val flat10Min = FlatSpeedWindow(ETA_FLAT_WINDOW_10_MIN_MS)
+    private val flat2Min = FlatSpeedWindow(ETA_FLAT_WINDOW_2_MIN_MS, ETA_FLAT_2MIN_MIN_SAMPLES)
+    private val flat10Min = FlatSpeedWindow(ETA_FLAT_WINDOW_10_MIN_MS, ETA_FLAT_10MIN_MIN_SAMPLES)
 
     fun onRideState(rideState: RideState) {
         when (rideState) {
